@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Apology for Hemanth 💖</title>
+    <style>
+        /*
+         * GLOBAL STYLES & LAYOUT
+         */
+        :root {
+            --color-pink-light: #ffc0cb;
+            --color-pink-dark: #ff8fa3;
+            --color-white: #ffffff;
+            --color-text-dark: #333333;
+            --shadow-soft: 0 6px 15px rgba(255, 143, 163, 0.5), 0 0 10px rgba(255, 143, 163, 0.3);
+            --shadow-glow: 0 0 10px var(--color-pink-light), 0 0 20px var(--color-pink-dark);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--color-white) 0%, var(--color-pink-light) 100%);
+            color: var(--color-text-dark);
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: var(--shadow-soft);
+            max-width: 450px;
+            width: 100%;
+            transition: all 0.5s ease-in-out;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            color: var(--color-pink-dark);
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        /*
+         * BUTTON STYLES & ANIMATIONS
+         */
+        .cute-button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(90deg, var(--color-pink-light), var(--color-pink-dark));
+            color: var(--color-white);
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.2s, box-shadow 0.3s;
+            margin: 10px;
+            min-width: 150px; /* Ensure good touch target size */
+        }
+
+        .cute-button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* Screen 1 Button Animation */
+        #initial-button {
+            animation: bounce 2s infinite ease-in-out;
+            font-size: 1.5rem;
+            padding: 20px 40px;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); box-shadow: var(--shadow-soft); }
+            50% { transform: translateY(-8px); box-shadow: var(--shadow-glow); }
+        }
+
+        /*
+         * SCREEN TRANSITIONS
+         */
+        .screen {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s, transform 0.5s;
+            display: none;
+        }
+
+        .screen.visible {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /*
+         * HEART ANIMATIONS (Particles)
+         */
+        .heart-particle {
+            position: absolute;
+            font-size: 20px;
+            line-height: 1;
+            pointer-events: none;
+            user-select: none;
+            animation: float-up 3s ease-out forwards;
+            opacity: 0;
+            z-index: 5;
+        }
+
+        @keyframes float-up {
+            0% {
+                opacity: 0.8;
+                transform: translate(0, 0) scale(1);
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--end-x), var(--end-y)) scale(0.5);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- SCREEN 1: Initial Click Button -->
+        <div id="screen-1" class="screen visible">
+            <h1>Ready for a sweet message?</h1>
+            <button id="initial-button" class="cute-button" onclick="transitionToScreen('screen-2');">
+                Click Me 💌
+            </button>
+        </div>
+
+        <!-- SCREEN 2: Apology Message -->
+        <div id="screen-2" class="screen">
+            <p>
+                Hey <strong style="color: var(--color-pink-dark);">Hemanth</strong> 🥺💗
+            </p>
+            <p>
+                I just wanted to say I’m really sorry if I hurt you today, it was in the moment. You mean a lot to me and I hope you can forgive me 💕
+            </p>
+            <button class="cute-button" onclick="transitionToScreen('screen-3');">
+                Continue to my Question &rarr;
+            </button>
+        </div>
+
+        <!-- SCREEN 3: Date Question -->
+        <div id="screen-3" class="screen">
+            <h1 style="font-size: 1.8rem; margin-top: 30px;">
+                Will you go on a date with me? 💞
+            </h1>
+            <div>
+                <button class="cute-button" onclick="handleDateResponse('Yes');">
+                    Yes 💕
+                </button>
+                <button class="cute-button" onclick="handleDateResponse('Definitely Yes');">
+                    Definitely Yes 😍
+                </button>
+            </div>
+        </div>
+
+        <!-- FINAL MESSAGE BOX (Used for both responses) -->
+        <div id="final-message-box" class="screen">
+            <h1 id="final-message-title" style="color: var(--color-pink-dark); font-size: 2.5rem;"></h1>
+            <p id="final-message-text" style="font-size: 1.2rem;"></p>
+        </div>
+    </div>
+
+    <script>
+        // --- Core Application Logic ---
+
+        const hisName = "Hemanth";
+        const screens = {
+            'screen-1': document.getElementById('screen-1'),
+            'screen-2': document.getElementById('screen-2'),
+            'screen-3': document.getElementById('screen-3'),
+            'final-message-box': document.getElementById('final-message-box')
+        };
+        const container = document.querySelector('.container');
+        let currentScreenId = 'screen-1';
+
+        // Simple Web Audio API function for a cute sound effect
+        function playSound() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(600, audioContext.currentTime);
+                gainNode.gain.setValueAtTime(0.5, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.3);
+                oscillator.start();
+                oscillator.stop(audioContext.currentTime + 0.3);
+            } catch (e) {
+                console.warn("Audio failed to play.");
+            }
+        }
+
+        // --- Multi-Screen Transition Handler ---
+
+        function transitionToScreen(nextScreenId) {
+            playSound();
+            const currentScreen = screens[currentScreenId];
+            const nextScreen = screens[nextScreenId];
+
+            // 1. Start fade-out on the current screen
+            currentScreen.classList.remove('visible');
+
+            setTimeout(() => {
+                // 2. Hide current screen completely
+                currentScreen.style.display = 'none';
+
+                // 3. Show the next screen
+                nextScreen.style.display = 'block';
+                setTimeout(() => {
+                    nextScreen.classList.add('visible');
+                    currentScreenId = nextScreenId; // Update state
+                }, 50); // Small delay to ensure CSS transition fires
+            }, 500); // Wait for fade-out duration
+        }
+
+
+        // --- Handling the Date Response (from Screen 3) ---
+
+        function handleDateResponse(response) {
+            playSound();
+            const currentScreen = screens['screen-3'];
+            const finalScreen = screens['final-message-box'];
+
+            currentScreen.classList.remove('visible');
+
+            let title = '';
+            let message = '';
+            let doAnimate = false;
+
+            if (response === 'Definitely Yes') {
+                title = "YES! I'm so happy! 🥳";
+                message = `Yay! You made my heart smile, ${hisName}! I can't wait for our date. 💖💖💖`;
+                doAnimate = true;
+            } else { // 'Yes'
+                title = "Aww, good answer! 😉";
+                message = `Okay cutie, but why didn’t you press ‘Definitely Yes’? I'll forgive you... this time. Let's plan it! 😘`;
+            }
+
+            setTimeout(() => {
+                currentScreen.style.display = 'none';
+                container.style.maxWidth = '600px'; // Expand container for final message
+
+                document.getElementById('final-message-title').textContent = title;
+                document.getElementById('final-message-text').textContent = message;
+
+                finalScreen.style.display = 'block';
+                setTimeout(() => {
+                    finalScreen.classList.add('visible');
+                    currentScreenId = 'final-message-box';
+                    if (doAnimate) {
+                        startHeartParty();
+                    }
+                }, 50);
+            }, 500);
+        }
+
+
+        // --- Heart Animation Logic ---
+
+        function createHeartParticle(x, y) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            heart.textContent = ['💖', '💗', '💕', '💞', '❤️'][Math.floor(Math.random() * 5)];
+
+            // Random position and animation start point
+            heart.style.left = `${x}px`;
+            heart.style.top = `${y}px`;
+
+            // Random destination for the float animation
+            const endX = (Math.random() - 0.5) * 400; // -200px to +200px horizontal drift
+            const endY = -300 - Math.random() * 200; // -300px to -500px vertical lift
+            heart.style.setProperty('--end-x', `${endX}px`);
+            heart.style.setProperty('--end-y', `${endY}px`);
+            heart.style.fontSize = `${16 + Math.random() * 10}px`; // Randomize size
+
+            document.body.appendChild(heart);
+
+            // Clean up the heart element after animation finishes
+            heart.addEventListener('animationend', () => {
+                heart.remove();
+            });
+        }
+
+        function startHeartParty() {
+            // Target the 'Definitely Yes' button's approximate location
+            const containerRect = container.getBoundingClientRect();
+            const centerX = containerRect.left + containerRect.width / 2;
+            const centerY = containerRect.top + containerRect.height / 2;
+
+            // Generate a burst of hearts
+            for (let i = 0; i < 35; i++) {
+                // Stagger creation slightly
+                setTimeout(() => {
+                    // Start hearts near the center of the final message box
+                    createHeartParticle(centerX + (Math.random() - 0.5) * 50, centerY + (Math.random() - 0.5) * 50);
+                }, i * 25);
+            }
+        }
+    </script>
+</body>
+</html>
